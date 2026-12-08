@@ -1,0 +1,21 @@
+CHANGELOG.md
+  s_0a088b07df2310::t_a38274eaf22d37 8-13
+client.go
+  s_0a088b07df2310::t_10d0135135a543 43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fa5d882e0a3287faa75d60ea1f416e667b4a725f",
+  "prompts": {},
+  "sessions": {
+    "s_0a088b07df2310": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "782fa3af-0716-4791-bcf9-9f32f6c35db5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jovan Manojlovic <jovan.manojlovic@fivetran.com>"
+    }
+  }
+}
