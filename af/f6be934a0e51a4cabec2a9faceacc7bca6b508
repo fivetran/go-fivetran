@@ -1,0 +1,62 @@
+external_secrets_managers/external_secrets_manager_create.go
+  s_e2384d75bc168c::t_542c43cc37bb9c 1-27,29-30,34-38,40-85,91-95,101-114
+  s_e2384d75bc168c::t_dc805ef4a3ae8d 28,31-33,39,86-90,96-100
+CHANGELOG.md
+  s_e2384d75bc168c::t_fa86b185a4da7c 14
+  s_e2384d75bc168c::t_c5b94849fb77b1 10-13,16-17,20-21
+  s_e2384d75bc168c::t_7c79df06e2575c 15,18-19
+external_secrets_managers/external_secrets_manager_entities_list.go
+  s_e2384d75bc168c::t_dc805ef4a3ae8d 24-25
+  s_e2384d75bc168c::t_542c43cc37bb9c 1-23,26-52
+external_secrets_managers/common_types.go
+  s_e2384d75bc168c::t_dc805ef4a3ae8d 40-42
+  s_e2384d75bc168c::t_fa86b185a4da7c 6
+  s_e2384d75bc168c::t_542c43cc37bb9c 1-5,7-39,43-73
+external_secrets_managers/external_secrets_manager_config.go
+  s_e2384d75bc168c::t_542c43cc37bb9c 1-2,10-15,19-28,43-54,73-74,82,85-93,114-126,150,158-203
+  s_e2384d75bc168c::t_30745ec7260476 3-9,16-18,29-42,55-72,75-81,83-84,94-113,127-149,151-157
+external_secrets_managers/external_secrets_manager_config_test.go
+  s_e2384d75bc168c::t_fbdc0e12e90ff8 1-163
+external_secrets_managers/external_secrets_manager_details.go
+  s_e2384d75bc168c::t_542c43cc37bb9c 1-52
+external_secrets_managers/external_secrets_manager_update.go
+  s_e2384d75bc168c::t_542c43cc37bb9c 1-11,15-21,23-24,28-29,31-65,71-75,81-94
+  s_e2384d75bc168c::t_dc805ef4a3ae8d 12-14,22,25-27,30,66-70,76-80
+external_secrets_managers/external_secrets_managers_test.go
+  s_e2384d75bc168c::t_920ad58393921a 1-608
+README.md
+  s_e2384d75bc168c::t_c5b94849fb77b1 247-259
+external_secrets_managers/external_secrets_manager_delete.go
+  s_e2384d75bc168c::t_542c43cc37bb9c 1-40
+client.go
+  s_e2384d75bc168c::t_c4cdd60b7f8e82 15,319-346
+  s_e2384d75bc168c::t_95ae583583305c 347
+external_secrets_managers/external_secrets_managers_http.go
+  s_e2384d75bc168c::t_542c43cc37bb9c 1-25
+examples/externalSecretsManagerCreate/main.go
+  s_e2384d75bc168c::t_c5b94849fb77b1 1-19,28-41,43-53
+  s_e2384d75bc168c::t_7c79df06e2575c 20-27,42
+external_secrets_managers/external_secrets_managers_entities_list.go
+  s_e2384d75bc168c::t_dc805ef4a3ae8d 24-25
+  s_e2384d75bc168c::t_542c43cc37bb9c 1-23,26-54
+external_secrets_managers/external_secrets_managers_list.go
+  s_e2384d75bc168c::t_fa86b185a4da7c 11
+  s_e2384d75bc168c::t_dc805ef4a3ae8d 18
+  s_e2384d75bc168c::t_542c43cc37bb9c 1-10,12-17,19-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "aff6be934a0e51a4cabec2a9faceacc7bca6b508",
+  "prompts": {},
+  "sessions": {
+    "s_e2384d75bc168c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f134206e-c46a-41ea-b9a0-041c88c6cc0b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jovan Manojlovic <jovan.manojlovic@fivetran.com>"
+    }
+  }
+}
