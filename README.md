@@ -244,6 +244,19 @@ REST API Endpoint | REST API Version | SDK Service/Config
 [Update connection membership](https://fivetran.com/docs/rest-api/api-reference/teams/update-team-membership-in-connection) | v1 | [TeamConnectionMembershipUpdateService](https://pkg.go.dev/github.com/fivetran/go-fivetran#TeamConnectionMembershipUpdateService)
 [Update group membership](https://fivetran.com/docs/rest-api/api-reference/teams/update-team-membership-in-group) | v1 | [TeamGroupMembershipUpdateService](https://pkg.go.dev/github.com/fivetran/go-fivetran#TeamGroupMembershipUpdateService)
 
+### [External Secrets Managers](https://fivetran.com/docs/rest-api/api-reference/external-secrets-managers)
+
+REST API Endpoint | REST API Version | SDK Service/Config
+--- | --- | ---
+[Create an External Secrets Manager](https://fivetran.com/docs/rest-api/api-reference/external-secrets-managers/create-esm) | v1 | [ExternalSecretsManagerCreateService](https://pkg.go.dev/github.com/fivetran/go-fivetran/external_secrets_managers#ExternalSecretsManagerCreateService)
+[List all External Secrets Managers](https://fivetran.com/docs/rest-api/api-reference/external-secrets-managers/list-esms) | v1 | [ExternalSecretsManagersListService](https://pkg.go.dev/github.com/fivetran/go-fivetran/external_secrets_managers#ExternalSecretsManagersListService)
+[Retrieve External Secrets Manager Details](https://fivetran.com/docs/rest-api/api-reference/external-secrets-managers/get-esm-details) | v1 | [ExternalSecretsManagerDetailsService](https://pkg.go.dev/github.com/fivetran/go-fivetran/external_secrets_managers#ExternalSecretsManagerDetailsService)
+[Update an External Secrets Manager](https://fivetran.com/docs/rest-api/api-reference/external-secrets-managers/modify-esm) | v1 | [ExternalSecretsManagerUpdateService](https://pkg.go.dev/github.com/fivetran/go-fivetran/external_secrets_managers#ExternalSecretsManagerUpdateService)
+[Delete an External Secrets Manager](https://fivetran.com/docs/rest-api/api-reference/external-secrets-managers/delete-esm) | v1 | [ExternalSecretsManagerDeleteService](https://pkg.go.dev/github.com/fivetran/go-fivetran/external_secrets_managers#ExternalSecretsManagerDeleteService)
+[List Entities Using an External Secrets Manager](https://fivetran.com/docs/rest-api/api-reference/external-secrets-managers/get-esm-entities) | v1 | [ExternalSecretsManagerEntitiesListService](https://pkg.go.dev/github.com/fivetran/go-fivetran/external_secrets_managers#ExternalSecretsManagerEntitiesListService)
+[List All Entities Using External Secrets Managers](https://fivetran.com/docs/rest-api/api-reference/external-secrets-managers/list-esm-entities) | v1 | [ExternalSecretsManagersEntitiesListService](https://pkg.go.dev/github.com/fivetran/go-fivetran/external_secrets_managers#ExternalSecretsManagersEntitiesListService)
+Provider-specific config | | [ExternalSecretsManagerConfig](https://pkg.go.dev/github.com/fivetran/go-fivetran/external_secrets_managers#ExternalSecretsManagerConfig)
+
 ### [Private Links](https://fivetran.com/docs/rest-api/api-reference/private-links)
 
 REST API Endpoint | REST API Version | SDK Service/Config

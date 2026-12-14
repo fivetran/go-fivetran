@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased](https://github.com/fivetran/go-fivetran/compare/v1.3.22...HEAD)
 
+### Added
+- External Secrets Manager (ESM) support in the new `external_secrets_managers` package:
+  - `ExternalSecretsManagerCreateService` (`client.NewExternalSecretsManagerCreate()`) for `POST /v1/external-secrets-managers`, with `Type`, `Name`, `IsHybridDeployment`, `Config` and `ConfigCustom`.
+  - `ExternalSecretsManagerDetailsService` (`client.NewExternalSecretsManagerDetails()`) for `GET /v1/external-secrets-managers/{esmId}`.
+  - `ExternalSecretsManagersListService` (`client.NewExternalSecretsManagersList()`) for `GET /v1/external-secrets-managers`, with `Limit` and `Cursor`. Items may be returned without config.
+  - `ExternalSecretsManagerUpdateService` (`client.NewExternalSecretsManagerUpdate()`) for `PATCH /v1/external-secrets-managers/{esmId}`. Only config can be updated. The API merges the config: a field that is not sent keeps its value, and a field sent as null is removed.
+  - `ExternalSecretsManagerDeleteService` (`client.NewExternalSecretsManagerDelete()`) for `DELETE /v1/external-secrets-managers/{esmId}`. The API returns 400 while the instance is used by a connection or destination.
+  - `ExternalSecretsManagerEntitiesListService` (`client.NewExternalSecretsManagerEntitiesList()`) for `GET /v1/external-secrets-managers/{esmId}/entities`, and `ExternalSecretsManagersEntitiesListService` (`client.NewExternalSecretsManagersEntitiesList()`) for `GET /v1/external-secrets-managers-entities`, both with a `Type` filter (`source`, `destination` or `all`).
+  - `ExternalSecretsManagerConfig` with `RoleArn`, `VaultUrl`, `TenantId`, `VaultAddress`, `VaultAuthMethod`, `VaultRole`, `VaultPath`, `Mount` and `Namespace`, and `Clear(fields ...string)` to send fields as null so an update removes them. `Clear` takes the JSON request names; an unknown name makes the call return an error without sending the request. `ConfigCustom` with nil map values also sends null.
+  - `ExternalSecretsManagerConfigResponse`: `ExternalId` is returned for AWS and equals the Fivetran account ID (`client.AccountInfo()`); it may be empty if it was not sent. `VaultUrl` and `Mount` are filled from either `vault_url`/`azure_key_vault_url` and `mount`/`vault_mount`, preferring the long name.
+  - Create, update and details have `Do` and `DoCustom`; every service has a `WithUserAgentSuffix` variant.
+
 ## [1.3.22](https://github.com/fivetran/go-fivetran/compare/v1.3.21...v1.3.22)
 
 ### Added

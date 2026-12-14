@@ -12,6 +12,7 @@ import (
 	connectorsdk "github.com/fivetran/go-fivetran/connector_sdk"
 	"github.com/fivetran/go-fivetran/destinations"
 	externallogging "github.com/fivetran/go-fivetran/external_logging"
+	externalsecretsmanagers "github.com/fivetran/go-fivetran/external_secrets_managers"
 	"github.com/fivetran/go-fivetran/fingerprints"
 	"github.com/fivetran/go-fivetran/groups"
 	httputils "github.com/fivetran/go-fivetran/http_utils"
@@ -313,6 +314,35 @@ func (c *Client) NewExternalLoggingAccountDelete() *externallogging.ExternalLogg
 
 func (c *Client) NewExternalLoggingAccountSetupTests() *externallogging.ExternalLoggingAccountSetupTestsService {
 	return &externallogging.ExternalLoggingAccountSetupTestsService{HttpService: c.NewHttpService()}
+}
+
+/* External Secrets Managers */
+func (c *Client) NewExternalSecretsManagerCreate() *externalsecretsmanagers.ExternalSecretsManagerCreateService {
+	return &externalsecretsmanagers.ExternalSecretsManagerCreateService{HttpService: c.NewHttpService()}
+}
+
+func (c *Client) NewExternalSecretsManagerDetails() *externalsecretsmanagers.ExternalSecretsManagerDetailsService {
+	return &externalsecretsmanagers.ExternalSecretsManagerDetailsService{HttpService: c.NewHttpService()}
+}
+
+func (c *Client) NewExternalSecretsManagersList() *externalsecretsmanagers.ExternalSecretsManagersListService {
+	return &externalsecretsmanagers.ExternalSecretsManagersListService{HttpService: c.NewHttpService()}
+}
+
+func (c *Client) NewExternalSecretsManagerUpdate() *externalsecretsmanagers.ExternalSecretsManagerUpdateService {
+	return &externalsecretsmanagers.ExternalSecretsManagerUpdateService{HttpService: c.NewHttpService()}
+}
+
+func (c *Client) NewExternalSecretsManagerDelete() *externalsecretsmanagers.ExternalSecretsManagerDeleteService {
+	return &externalsecretsmanagers.ExternalSecretsManagerDeleteService{HttpService: c.NewHttpService()}
+}
+
+func (c *Client) NewExternalSecretsManagerEntitiesList() *externalsecretsmanagers.ExternalSecretsManagerEntitiesListService {
+	return &externalsecretsmanagers.ExternalSecretsManagerEntitiesListService{HttpService: c.NewHttpService()}
+}
+
+func (c *Client) NewExternalSecretsManagersEntitiesList() *externalsecretsmanagers.ExternalSecretsManagersEntitiesListService {
+	return &externalsecretsmanagers.ExternalSecretsManagersEntitiesListService{HttpService: c.NewHttpService()}
 }
 
 /* Destinations */
