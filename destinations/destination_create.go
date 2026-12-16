@@ -22,6 +22,8 @@ type DestinationCreateService struct {
     networkingMethod            *string
     privateLinkId               *string
     proxyAgentId                *string
+    externalSecretsManagerId    *string
+    externalSecretsKeysConfig   map[string]string
 }
 
 func (s *DestinationCreateService) GroupID(value string) *DestinationCreateService {
@@ -94,6 +96,19 @@ func (s *DestinationCreateService) NetworkingMethod(value string) *DestinationCr
     return s
 }
 
+// ExternalSecretsManagerId sets the External Secrets Manager the destination reads its secrets from.
+func (s *DestinationCreateService) ExternalSecretsManagerId(value string) *DestinationCreateService {
+    s.externalSecretsManagerId = &value
+    return s
+}
+
+// ExternalSecretsKeysConfig maps config field names to secret keys in the External Secrets Manager.
+// A field must not be sent both here and in config; the API rejects it.
+func (s *DestinationCreateService) ExternalSecretsKeysConfig(value map[string]string) *DestinationCreateService {
+    s.externalSecretsKeysConfig = value
+    return s
+}
+
 func (s *DestinationCreateService) Do(ctx context.Context) (DestinationDetailsWithSetupTestsResponse, error) {
     var response DestinationDetailsWithSetupTestsResponse
     err := s.HttpService.Do(ctx, "POST", "/destinations", s.request(), nil, 201, &response)
@@ -132,6 +147,8 @@ func (s *DestinationCreateService) request() *destinationCreateRequest {
         HybridDeploymentAgentId:        s.hybridDeploymentAgentId,
         NetworkingMethod:               s.networkingMethod,
         ProxyAgentId:                   s.proxyAgentId,
+        ExternalSecretsManagerId:       s.externalSecretsManagerId,
+        ExternalSecretsKeysConfig:      s.externalSecretsKeysConfig,
     }
 }
 
@@ -150,5 +167,7 @@ func (s *DestinationCreateService) requestCustom() *destinationCreateRequest {
         HybridDeploymentAgentId:        s.hybridDeploymentAgentId,
         NetworkingMethod:               s.networkingMethod,
         ProxyAgentId:                   s.proxyAgentId,
+        ExternalSecretsManagerId:       s.externalSecretsManagerId,
+        ExternalSecretsKeysConfig:      s.externalSecretsKeysConfig,
     }
 }

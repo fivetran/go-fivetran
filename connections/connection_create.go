@@ -9,55 +9,72 @@ import (
 
 type ConnectionCreateService struct {
 	httputils.HttpService
-	service                  *string
-	groupID                  *string
-	trustCertificates        *bool
-	trustFingerprints        *bool
-	runSetupTests            *bool
-	paused                   *bool
-	syncFrequency            *int
-	scheduleType             *string
-	dailySyncTime            *string
-	pauseAfterTrial          *bool
-	hybridDeploymentAgentId  *string
-	networkingMethod         *string
-	privateLinkId            *string
-	proxyAgentId             *string
-	dataDelaySensitivity     *string
-	dataDelayThreshold       *int
-	dataChecks               *bool
-	connectCardConfig        *ConnectCardConfig
-	destinationSchemaNames   *string
-	destinationConfiguration *DestinationConfiguration
-	config                   *ConnectionConfig
-	auth                     *ConnectionAuth
-	configCustom             *map[string]interface{}
-	authCustom               *map[string]interface{}
+	service                   *string
+	groupID                   *string
+	trustCertificates         *bool
+	trustFingerprints         *bool
+	runSetupTests             *bool
+	paused                    *bool
+	syncFrequency             *int
+	scheduleType              *string
+	dailySyncTime             *string
+	pauseAfterTrial           *bool
+	hybridDeploymentAgentId   *string
+	networkingMethod          *string
+	privateLinkId             *string
+	proxyAgentId              *string
+	dataDelaySensitivity      *string
+	dataDelayThreshold        *int
+	dataChecks                *bool
+	connectCardConfig         *ConnectCardConfig
+	destinationSchemaNames    *string
+	destinationConfiguration  *DestinationConfiguration
+	config                    *ConnectionConfig
+	auth                      *ConnectionAuth
+	configCustom              *map[string]interface{}
+	authCustom                *map[string]interface{}
+	externalSecretsManagerId  *string
+	externalSecretsKeysConfig map[string]string
 }
 
 func (s *ConnectionCreateService) requestBase() connectionCreateRequestBase {
 	return connectionCreateRequestBase{
-		Service:                  s.service,
-		GroupID:                  s.groupID,
-		TrustCertificates:        s.trustCertificates,
-		TrustFingerprints:        s.trustFingerprints,
-		RunSetupTests:            s.runSetupTests,
-		Paused:                   s.paused,
-		SyncFrequency:            s.syncFrequency,
-		ScheduleType:             s.scheduleType,
-		DailySyncTime:            s.dailySyncTime,
-		PauseAfterTrial:          s.pauseAfterTrial,
-		PrivateLinkId:            s.privateLinkId,
-		HybridDeploymentAgentId:  s.hybridDeploymentAgentId,
-		NetworkingMethod:         s.networkingMethod,
-		ProxyAgentId:             s.proxyAgentId,
-		DataDelaySensitivity:     s.dataDelaySensitivity,
-		DataDelayThreshold:       s.dataDelayThreshold,
-		DataChecks:               s.dataChecks,
-		ConnectCardConfig:        s.connectCardConfig,
-		DestinationSchemaNames:   s.destinationSchemaNames,
-		DestinationConfiguration: s.destinationConfiguration,
+		Service:                   s.service,
+		GroupID:                   s.groupID,
+		TrustCertificates:         s.trustCertificates,
+		TrustFingerprints:         s.trustFingerprints,
+		RunSetupTests:             s.runSetupTests,
+		Paused:                    s.paused,
+		SyncFrequency:             s.syncFrequency,
+		ScheduleType:              s.scheduleType,
+		DailySyncTime:             s.dailySyncTime,
+		PauseAfterTrial:           s.pauseAfterTrial,
+		PrivateLinkId:             s.privateLinkId,
+		HybridDeploymentAgentId:   s.hybridDeploymentAgentId,
+		NetworkingMethod:          s.networkingMethod,
+		ProxyAgentId:              s.proxyAgentId,
+		DataDelaySensitivity:      s.dataDelaySensitivity,
+		DataDelayThreshold:        s.dataDelayThreshold,
+		DataChecks:                s.dataChecks,
+		ConnectCardConfig:         s.connectCardConfig,
+		DestinationSchemaNames:    s.destinationSchemaNames,
+		DestinationConfiguration:  s.destinationConfiguration,
+		ExternalSecretsManagerId:  s.externalSecretsManagerId,
+		ExternalSecretsKeysConfig: s.externalSecretsKeysConfig,
 	}
+}
+
+// ExternalSecretsManagerId sets the External Secrets Manager the connection reads its secrets from.
+func (s *ConnectionCreateService) ExternalSecretsManagerId(value string) *ConnectionCreateService {
+	s.externalSecretsManagerId = &value
+	return s
+}
+
+// ExternalSecretsKeysConfig maps config or auth field names to secret keys in the External Secrets
+// Manager. A field must not be sent both here and in config or auth; the API rejects it.
+func (s *ConnectionCreateService) ExternalSecretsKeysConfig(value map[string]string) *ConnectionCreateService {
+	s.externalSecretsKeysConfig = value
+	return s
 }
 
 func (s *ConnectionCreateService) request() *connectionCreateRequest {

@@ -14,6 +14,12 @@ type DestinationDetailsBase struct {
     NetworkingMethod            string `json:"networking_method"`
     DaylightSavingTimeEnabled   bool   `json:"daylight_saving_time_enabled"`
     ProxyAgentId                string `json:"proxy_agent_id"`
+    // ExternalSecretsManagerId is the External Secrets Manager the destination reads its secrets
+    // from. Empty when the destination doesn't use one.
+    ExternalSecretsManagerId    string `json:"external_secrets_manager_id"`
+    // ExternalSecretsKeysConfig maps config field names to secret keys in the External Secrets
+    // Manager. The API removes these fields from config.
+    ExternalSecretsKeysConfig   map[string]string `json:"external_secrets_keys_config"`
 }
 
 type DestinationDetailsWithSetupTestsResponse struct {
@@ -66,6 +72,8 @@ type destinationCreateRequest struct {
     HybridDeploymentAgentId     *string `json:"hybrid_deployment_agent_id,omitempty"`
     NetworkingMethod            *string `json:"networking_method,omitempty"`    
     ProxyAgentId                *string `json:"proxy_agent_id,omitempty"`
+    ExternalSecretsManagerId    *string `json:"external_secrets_manager_id,omitempty"`
+    ExternalSecretsKeysConfig   map[string]string `json:"external_secrets_keys_config,omitempty"`
 }
 
 type destinationUpdateRequest struct {
@@ -80,6 +88,9 @@ type destinationUpdateRequest struct {
     HybridDeploymentAgentId     *string `json:"hybrid_deployment_agent_id,omitempty"`
     NetworkingMethod            *string `json:"networking_method,omitempty"`
     ProxyAgentId                *string `json:"proxy_agent_id,omitempty"`
+    // ExternalSecretsManagerId holds a string to set the ESM, or json.RawMessage("null") to remove it.
+    ExternalSecretsManagerId    any     `json:"external_secrets_manager_id,omitempty"`
+    ExternalSecretsKeysConfig   map[string]string `json:"external_secrets_keys_config,omitempty"`
 }
 
 type destinationSetupTestsRequest struct {

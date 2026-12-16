@@ -2,6 +2,7 @@ package connections
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 
 	httputils "github.com/fivetran/go-fivetran/http_utils"
@@ -10,52 +11,78 @@ import (
 
 type ConnectionUpdateService struct {
 	httputils.HttpService
-	connectionID             *string
-	paused                   *bool
-	syncFrequency            *int
-	dailySyncTime            *string
-	trustCertificates        *bool
-	trustFingerprints        *bool
-	isHistoricalSync         *bool
-	scheduleType             *string
-	runSetupTests            *bool
-	pauseAfterTrial          *bool
-	hybridDeploymentAgentId  *string
-	networkingMethod         *string
-	privateLinkId            *string
-	proxyAgentId             *string
-	dataDelaySensitivity     *string
-	dataDelayThreshold       *int
-	dataChecks               *bool
-	destinationConfiguration *DestinationConfiguration
-	schedule                 *ConnectorSchedule
-	config                   *ConnectionConfig
-	auth                     *ConnectionAuth
-	configCustom             *map[string]interface{}
-	authCustom               *map[string]interface{}
+	connectionID              *string
+	paused                    *bool
+	syncFrequency             *int
+	dailySyncTime             *string
+	trustCertificates         *bool
+	trustFingerprints         *bool
+	isHistoricalSync          *bool
+	scheduleType              *string
+	runSetupTests             *bool
+	pauseAfterTrial           *bool
+	hybridDeploymentAgentId   *string
+	networkingMethod          *string
+	privateLinkId             *string
+	proxyAgentId              *string
+	dataDelaySensitivity      *string
+	dataDelayThreshold        *int
+	dataChecks                *bool
+	destinationConfiguration  *DestinationConfiguration
+	schedule                  *ConnectorSchedule
+	config                    *ConnectionConfig
+	auth                      *ConnectionAuth
+	configCustom              *map[string]interface{}
+	authCustom                *map[string]interface{}
+	externalSecretsManagerId  any
+	externalSecretsKeysConfig map[string]string
 }
 
 func (s *ConnectionUpdateService) requestBase() connectionUpdateRequestBase {
 	return connectionUpdateRequestBase{
-		Paused:                   s.paused,
-		SyncFrequency:            s.syncFrequency,
-		DailySyncTime:            s.dailySyncTime,
-		TrustCertificates:        s.trustCertificates,
-		TrustFingerprints:        s.trustFingerprints,
-		IsHistoricalSync:         s.isHistoricalSync,
-		ScheduleType:             s.scheduleType,
-		RunSetupTests:            s.runSetupTests,
-		PauseAfterTrial:          s.pauseAfterTrial,
-		PrivateLinkId:            s.privateLinkId,
-		HybridDeploymentAgentId:  s.hybridDeploymentAgentId,
-		NetworkingMethod:         s.networkingMethod,
-		ProxyAgentId:             s.proxyAgentId,
-		DataDelaySensitivity:     s.dataDelaySensitivity,
-		DataDelayThreshold:       s.dataDelayThreshold,
-		DataChecks:               s.dataChecks,
-		DestinationConfiguration: s.destinationConfiguration,
-		Schedule:                 s.schedule,
+		Paused:                    s.paused,
+		SyncFrequency:             s.syncFrequency,
+		DailySyncTime:             s.dailySyncTime,
+		TrustCertificates:         s.trustCertificates,
+		TrustFingerprints:         s.trustFingerprints,
+		IsHistoricalSync:          s.isHistoricalSync,
+		ScheduleType:              s.scheduleType,
+		RunSetupTests:             s.runSetupTests,
+		PauseAfterTrial:           s.pauseAfterTrial,
+		PrivateLinkId:             s.privateLinkId,
+		HybridDeploymentAgentId:   s.hybridDeploymentAgentId,
+		NetworkingMethod:          s.networkingMethod,
+		ProxyAgentId:              s.proxyAgentId,
+		DataDelaySensitivity:      s.dataDelaySensitivity,
+		DataDelayThreshold:        s.dataDelayThreshold,
+		DataChecks:                s.dataChecks,
+		DestinationConfiguration:  s.destinationConfiguration,
+		Schedule:                  s.schedule,
+		ExternalSecretsManagerId:  s.externalSecretsManagerId,
+		ExternalSecretsKeysConfig: s.externalSecretsKeysConfig,
 	}
+}
+
+// ExternalSecretsManagerId sets or switches the External Secrets Manager. When ESM is turned on,
+// every ESM-capable field that has a value must be in ExternalSecretsKeysConfig.
+func (s *ConnectionUpdateService) ExternalSecretsManagerId(value string) *ConnectionUpdateService {
+	s.externalSecretsManagerId = value
+	return s
+}
+
+// RemoveExternalSecretsManager sends external_secrets_manager_id as null, which turns ESM off.
+// Every mapped field must then be sent with a value in config or auth.
+func (s *ConnectionUpdateService) RemoveExternalSecretsManager() *ConnectionUpdateService {
+	s.externalSecretsManagerId = json.RawMessage("null")
+	return s
+}
+
+// ExternalSecretsKeysConfig maps config or auth field names to secret keys in the External Secrets
+// Manager. The API merges it into the existing mapping; a non-empty map turns ESM on. While ESM
+// stays on, ESM-capable fields can't be sent in config or auth.
+func (s *ConnectionUpdateService) ExternalSecretsKeysConfig(value map[string]string) *ConnectionUpdateService {
+	s.externalSecretsKeysConfig = value
+	return s
 }
 
 func (s *ConnectionUpdateService) request() *connectionUpdateRequest {

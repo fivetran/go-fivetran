@@ -2,6 +2,7 @@ package destinations
 
 import (
     "context"
+    "encoding/json"
     "fmt"
 
     httputils "github.com/fivetran/go-fivetran/http_utils"
@@ -22,6 +23,8 @@ type DestinationUpdateService struct {
     networkingMethod            *string
     privateLinkId               *string
     proxyAgentId                *string
+    externalSecretsManagerId    any
+    externalSecretsKeysConfig   map[string]string
 }
 
 func (s *DestinationUpdateService) request() *destinationUpdateRequest {
@@ -43,6 +46,8 @@ func (s *DestinationUpdateService) request() *destinationUpdateRequest {
         HybridDeploymentAgentId:        s.hybridDeploymentAgentId,
         NetworkingMethod:               s.networkingMethod,
         ProxyAgentId:                   s.proxyAgentId,
+        ExternalSecretsManagerId:       s.externalSecretsManagerId,
+        ExternalSecretsKeysConfig:      s.externalSecretsKeysConfig,
     }
 }
 
@@ -59,6 +64,8 @@ func (s *DestinationUpdateService) requestCustom() *destinationUpdateRequest {
         HybridDeploymentAgentId:        s.hybridDeploymentAgentId,
         NetworkingMethod:               s.networkingMethod,
         ProxyAgentId:                   s.proxyAgentId,
+        ExternalSecretsManagerId:       s.externalSecretsManagerId,
+        ExternalSecretsKeysConfig:      s.externalSecretsKeysConfig,
     }
 }
 
@@ -124,6 +131,28 @@ func (s *DestinationUpdateService) ProxyAgentId(value string) *DestinationUpdate
 
 func (s *DestinationUpdateService) NetworkingMethod(value string) *DestinationUpdateService {
     s.networkingMethod = &value
+    return s
+}
+
+// ExternalSecretsManagerId sets or switches the External Secrets Manager. When ESM is turned on,
+// every ESM-capable field that has a value must be in ExternalSecretsKeysConfig.
+func (s *DestinationUpdateService) ExternalSecretsManagerId(value string) *DestinationUpdateService {
+    s.externalSecretsManagerId = value
+    return s
+}
+
+// RemoveExternalSecretsManager sends external_secrets_manager_id as null, which turns ESM off.
+// Every mapped field must then be sent with a value in config.
+func (s *DestinationUpdateService) RemoveExternalSecretsManager() *DestinationUpdateService {
+    s.externalSecretsManagerId = json.RawMessage("null")
+    return s
+}
+
+// ExternalSecretsKeysConfig maps config field names to secret keys in the External Secrets Manager.
+// The API merges it into the existing mapping; a non-empty map turns ESM on. While ESM stays on,
+// ESM-capable fields can't be sent in config.
+func (s *DestinationUpdateService) ExternalSecretsKeysConfig(value map[string]string) *DestinationUpdateService {
+    s.externalSecretsKeysConfig = value
     return s
 }
 
