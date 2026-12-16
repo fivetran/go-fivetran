@@ -55,6 +55,12 @@ type DetailsResponseDataCommon struct {
 	DestinationConfiguration *DestinationConfiguration `json:"destination_configuration,omitempty"`
 	Schedule                 *ConnectorSchedule        `json:"schedule,omitempty"`
 	Status                   StatusResponse            `json:"status"`
+	// ExternalSecretsManagerId is the External Secrets Manager the connection reads its secrets
+	// from. Empty when the connection doesn't use one.
+	ExternalSecretsManagerId string `json:"external_secrets_manager_id"`
+	// ExternalSecretsKeysConfig maps config or auth field names to secret keys in the External
+	// Secrets Manager. The API removes these fields from config.
+	ExternalSecretsKeysConfig map[string]string `json:"external_secrets_keys_config"`
 }
 
 type DetailsAndSetupTestsResponseDataCommon struct {
@@ -131,26 +137,28 @@ type ConnectionSchemaDetailsResponse struct {
 }
 
 type connectionCreateRequestBase struct {
-	Service                  *string                   `json:"service,omitempty"`
-	GroupID                  *string                   `json:"group_id,omitempty"`
-	TrustCertificates        *bool                     `json:"trust_certificates,omitempty"`
-	TrustFingerprints        *bool                     `json:"trust_fingerprints,omitempty"`
-	RunSetupTests            *bool                     `json:"run_setup_tests,omitempty"`
-	Paused                   *bool                     `json:"paused,omitempty"`
-	SyncFrequency            *int                      `json:"sync_frequency,omitempty"`
-	ScheduleType             *string                   `json:"schedule_type,omitempty"`
-	DailySyncTime            *string                   `json:"daily_sync_time,omitempty"`
-	PauseAfterTrial          *bool                     `json:"pause_after_trial,omitempty"`
-	ProxyAgentId             *string                   `json:"proxy_agent_id,omitempty"`
-	PrivateLinkId            *string                   `json:"private_link_id,omitempty"`
-	HybridDeploymentAgentId  *string                   `json:"hybrid_deployment_agent_id,omitempty"`
-	NetworkingMethod         *string                   `json:"networking_method,omitempty"`
-	DataDelaySensitivity     *string                   `json:"data_delay_sensitivity"`
-	DataDelayThreshold       *int                      `json:"data_delay_threshold"`
-	DataChecks               *bool                     `json:"data_checks,omitempty"`
-	ConnectCardConfig        *ConnectCardConfig        `json:"connect_card_config,omitempty"`
-	DestinationSchemaNames   *string                   `json:"destination_schema_names,omitempty"`
-	DestinationConfiguration *DestinationConfiguration `json:"destination_configuration,omitempty"`
+	Service                   *string                   `json:"service,omitempty"`
+	GroupID                   *string                   `json:"group_id,omitempty"`
+	TrustCertificates         *bool                     `json:"trust_certificates,omitempty"`
+	TrustFingerprints         *bool                     `json:"trust_fingerprints,omitempty"`
+	RunSetupTests             *bool                     `json:"run_setup_tests,omitempty"`
+	Paused                    *bool                     `json:"paused,omitempty"`
+	SyncFrequency             *int                      `json:"sync_frequency,omitempty"`
+	ScheduleType              *string                   `json:"schedule_type,omitempty"`
+	DailySyncTime             *string                   `json:"daily_sync_time,omitempty"`
+	PauseAfterTrial           *bool                     `json:"pause_after_trial,omitempty"`
+	ProxyAgentId              *string                   `json:"proxy_agent_id,omitempty"`
+	PrivateLinkId             *string                   `json:"private_link_id,omitempty"`
+	HybridDeploymentAgentId   *string                   `json:"hybrid_deployment_agent_id,omitempty"`
+	NetworkingMethod          *string                   `json:"networking_method,omitempty"`
+	DataDelaySensitivity      *string                   `json:"data_delay_sensitivity"`
+	DataDelayThreshold        *int                      `json:"data_delay_threshold"`
+	DataChecks                *bool                     `json:"data_checks,omitempty"`
+	ConnectCardConfig         *ConnectCardConfig        `json:"connect_card_config,omitempty"`
+	DestinationSchemaNames    *string                   `json:"destination_schema_names,omitempty"`
+	DestinationConfiguration  *DestinationConfiguration `json:"destination_configuration,omitempty"`
+	ExternalSecretsManagerId  *string                   `json:"external_secrets_manager_id,omitempty"`
+	ExternalSecretsKeysConfig map[string]string         `json:"external_secrets_keys_config,omitempty"`
 }
 
 type connectionCreateRequest struct {
@@ -210,6 +218,9 @@ type connectionUpdateRequestBase struct {
 	DataChecks               *bool                     `json:"data_checks,omitempty"`
 	DestinationConfiguration *DestinationConfiguration `json:"destination_configuration,omitempty"`
 	Schedule                 *ConnectorSchedule        `json:"schedule,omitempty"`
+	// ExternalSecretsManagerId holds a string to set the ESM, or json.RawMessage("null") to remove it.
+	ExternalSecretsManagerId  any               `json:"external_secrets_manager_id,omitempty"`
+	ExternalSecretsKeysConfig map[string]string `json:"external_secrets_keys_config,omitempty"`
 }
 
 type connectionUpdateRequest struct {

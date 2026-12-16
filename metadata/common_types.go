@@ -40,6 +40,9 @@ type ConnectorMetadata struct {
 	SupportsSchemaReload   *bool               `json:"supports_schema_reload,omitempty"`
 	Config                 Property            `json:"config"`
 	Auth                   Property            `json:"auth"`
+	// ExternalSecretsKeysConfig lists the config and auth fields that can be read from an External
+	// Secrets Manager. Returned by the details endpoint, for internal accounts only.
+	ExternalSecretsKeysConfig *Property `json:"external_secrets_keys_config,omitempty"`
 }
 
 type ConnectorMetadataResponse struct {
